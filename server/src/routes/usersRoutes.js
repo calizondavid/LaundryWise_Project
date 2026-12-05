@@ -1,4 +1,5 @@
 import express from "express";
+import bcrypt from "bcrypt";
 import db from "../config/db.js";
 import { logActivity } from "../utils/logActivity.js";
 
@@ -13,7 +14,6 @@ const router = express.Router();
 router.use(verifyToken);
 router.use(verifyAdmin);
 
-// GET ALL USERS
 // GET ALL USERS
 router.get("/", async (req, res) => {
   try {
@@ -80,6 +80,9 @@ router.post("/", async (req, res) => {
       });
     }
 
+    // HASH PASSWORD WITH BCRYPT
+    const hashedPassword = await bcrypt.hash(password, 10);
+
     // INSERT USER INTO DATABASE
     const [result] = await db.execute(
       `INSERT INTO users
@@ -88,7 +91,7 @@ router.post("/", async (req, res) => {
       [
         name.trim(),
         username.trim(),
-        password,
+        hashedPassword,
         role,
       ]
     );
@@ -101,7 +104,6 @@ router.post("/", async (req, res) => {
         id: result.insertId,
         name: name.trim(),
         username: username.trim(),
-        password,
         role,
         status: "Active",
       },

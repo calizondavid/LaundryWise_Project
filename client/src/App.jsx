@@ -14,10 +14,8 @@ import ServicesAndPricing from "./pages/admin/ServicesAndPricing";
 import AdminNewLaundryTransaction from "./pages/admin/NewLaundryTransaction";
 import AdminTransactionRecords from "./pages/admin/TransactionRecords";
 import AdminOrderStatus from "./pages/admin/OrderStatus";
-import ExpenseManagement from "./pages/admin/ExpenseManagement";
 import Reports from "./pages/admin/Reports";
 import ActivityLogs from "./pages/admin/ActivityLogs";
-import Settings from "./pages/admin/Settings";
 
 // EMPLOYEE PAGES
 import EmployeeDashboard from "./pages/employee/EmployeeDashboard";
@@ -25,7 +23,6 @@ import EmployeeCustomerManagement from "./pages/employee/CustomerManagement";
 import EmployeeNewLaundryTransaction from "./pages/employee/NewLaundryTransaction";
 import EmployeeTransactionRecords from "./pages/employee/TransactionRecords";
 import EmployeeOrderStatus from "./pages/employee/OrderStatus";
-
 
 function App() {
   return (
@@ -110,15 +107,6 @@ function App() {
         />
 
         <Route
-          path="/ExpenseManagement"
-          element={
-            <ProtectedRoute allowedRoles={["admin"]}>
-              <ExpenseManagement />
-            </ProtectedRoute>
-          }
-        />
-
-        <Route
           path="/Reports"
           element={
             <ProtectedRoute allowedRoles={["admin"]}>
@@ -132,15 +120,6 @@ function App() {
           element={
             <ProtectedRoute allowedRoles={["admin"]}>
               <ActivityLogs />
-            </ProtectedRoute>
-          }
-        />
-
-        <Route
-          path="/Settings"
-          element={
-            <ProtectedRoute allowedRoles={["admin"]}>
-              <Settings />
             </ProtectedRoute>
           }
         />

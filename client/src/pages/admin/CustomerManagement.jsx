@@ -667,12 +667,7 @@ export default function CustomerManagement() {
 
         </div>
 
-        {/* FOOTER */}
-        <div className="mt-8 rounded-lg border-2 border-[#1C1B18] bg-[#FFFDF9] p-4 text-center shadow-[2px_2px_0_0_#1C1B18]">
-          <p className="text-sm text-[#5C5A54]">
-            Management System © 2026. All Rights Reserved.
-          </p>
-        </div>
+        
 
       </main>
     </div>

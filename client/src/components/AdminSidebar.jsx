@@ -14,10 +14,8 @@ export default function AdminSidebar() {
   const NewTransaction = () => navigate("/NewLaundryTransaction");
   const TransactionRecords = () => navigate("/TransactionRecords");
   const OrderStatus = () => navigate("/OrderStatus");
-  const ExpenseManagement = () => navigate("/ExpenseManagement");
   const Reports = () => navigate("/Reports");
   const ActivityLogs = () => navigate("/ActivityLogs");
-  const Settings = () => navigate("/Settings");
 
   const handleLogout = () => {
     sessionStorage.removeItem("isLoggedIn");
@@ -116,13 +114,6 @@ export default function AdminSidebar() {
           Order Status
         </button>
 
-        <button
-          onClick={ExpenseManagement}
-          className={navButtonClass("/ExpenseManagement")}
-        >
-          Expense Management
-        </button>
-
         <p className="mb-3 mt-6 text-xs font-semibold uppercase tracking-wider text-[#5C5A54]">
           Administration
         </p>
@@ -139,13 +130,6 @@ export default function AdminSidebar() {
           className={navButtonClass("/ActivityLogs")}
         >
           Activity Logs
-        </button>
-
-        <button
-          onClick={Settings}
-          className={navButtonClass("/Settings")}
-        >
-          Settings
         </button>
 
       </nav>

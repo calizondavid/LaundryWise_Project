@@ -452,12 +452,7 @@ export default function Reports() {
           </div>
         </div>
 
-        {/* FOOTER */}
-        <div className="mt-8 rounded-lg border-2 border-black bg-[#FFFDF9] p-4 text-center shadow-[2px_2px_0_0]">
-          <p className="text-sm text-gray-500">
-            Management System © 2026. All Rights Reserved.
-          </p>
-        </div>
+        
       </main>
     </div>
   );

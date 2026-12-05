@@ -291,10 +291,7 @@ const AdminDashboard = () => {
 
         </div>
 
-        {/* FOOTER */}
-        <footer className="mt-8 rounded-lg bg-[#FFFDF9] p-4 text-center shadowmt-8 rounded-lg border-2 border-black bg-[#FFFDF9] p-4 text-center shadow-[2px_2px_0_0]">
-          Management System © 2026. All Rights Reserved.
-        </footer>
+        
 
       </main>
 

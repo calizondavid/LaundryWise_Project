@@ -148,9 +148,6 @@ const EmployeeDashboard = () => {
               Dashboard
             </h1>
 
-            <p className="mt-1 text-gray-500">
-              Welcome back, {username}!
-            </p>
           </div>
 
           <div className="text-right">
@@ -352,10 +349,7 @@ const EmployeeDashboard = () => {
 
         </div>
 
-        {/* FOOTER */}
-        <footer className="mt-8 rounded-lg border-2 border-black bg-[#FFFDF9] p-4 text-center shadow-[2px_2px_0_0]">
-          Management System © 2026. All Rights Reserved.
-        </footer>
+      
 
       </main>
 
