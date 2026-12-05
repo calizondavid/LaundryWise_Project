@@ -1,5 +1,5 @@
 import express from "express";
-import bcrypt from "bcrypt";
+import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import db from "../config/db.js";
 import { logActivity } from "../utils/logActivity.js";
@@ -84,7 +84,6 @@ router.post("/login", async (req, res) => {
         role: normalizedRole,
       },
     });
-
   } catch (error) {
     console.error("Login error:", error);
 
