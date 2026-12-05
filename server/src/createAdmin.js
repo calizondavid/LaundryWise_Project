@@ -6,6 +6,7 @@ dotenv.config();
 
 async function createAdmin() {
   try {
+    const name = "System Administrator";
     const username = "admin";
     const password = "LaundryWise@2026";
 
@@ -25,13 +26,12 @@ async function createAdmin() {
 
     // Insert admin into database
     await db.execute(
-      `INSERT INTO users (username, password, role)
-       VALUES (?, ?, ?)`,
-      [username, hashedPassword, "admin"]
+      `INSERT INTO users (name, username, password, role)
+       VALUES (?, ?, ?, ?)`,
+      [name, username, hashedPassword, "Admin"]
     );
 
     console.log("Admin account created successfully.");
-
   } catch (error) {
     console.error("Error creating admin:", error);
   } finally {
