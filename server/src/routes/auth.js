@@ -1,5 +1,5 @@
-
 import express from "express";
+import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import db from "../config/db.js";
 import { logActivity } from "../utils/logActivity.js";
@@ -41,8 +41,10 @@ router.post("/login", async (req, res) => {
       });
     }
 
-    // COMPARE PASSWORD DIRECTLY
-    if (password !== user.password) {
+    // COMPARE PASSWORD WITH BCRYPT HASH
+    const isPasswordValid = await bcrypt.compare(password, user.password);
+
+    if (!isPasswordValid) {
       return res.status(401).json({
         message: "Invalid username or password.",
       });
@@ -64,7 +66,12 @@ router.post("/login", async (req, res) => {
       }
     );
 
-    await logActivity(user.username, user.role, "User Login", `${user.username} logged into the system.`);
+    await logActivity(
+      user.username,
+      user.role,
+      "User Login",
+      `${user.username} logged into the system.`
+    );
 
     // LOGIN SUCCESSFUL
     res.status(200).json({

@@ -233,9 +233,7 @@ export default function UserManagement() {
               User Management
             </h1>
 
-            <p className="mt-1 text-[#5C5A54]">
-              Welcome back, {username}!
-            </p>
+            
           </div>
 
           <div className="text-right">

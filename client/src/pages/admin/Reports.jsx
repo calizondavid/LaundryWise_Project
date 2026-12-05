@@ -193,7 +193,7 @@ export default function Reports() {
         <div className="mb-8 flex items-center justify-between rounded-lg border-2 border-black bg-[#FFFDF9] p-6 shadow-[2px_2px_0_0]">
           <div>
             <h1 className="text-3xl font-bold text-gray-800">Reports</h1>
-            <p className="mt-1 text-gray-500">Welcome back, {username}!</p>
+            
           </div>
 
           <div className="text-right">

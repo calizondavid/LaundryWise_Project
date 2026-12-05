@@ -114,9 +114,7 @@ export default function NewLaundryTransaction() {
             <h1 className="text-3xl font-bold text-[#1C1B18]">
               New Laundry Transaction
             </h1>
-            <p className="mt-1 text-[#5C5A54]">
-              Welcome back, {username}!
-            </p>
+            
           </div>
 
           <div className="text-right">

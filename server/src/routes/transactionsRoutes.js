@@ -139,6 +139,8 @@ router.put("/customers/:id", async (req, res) => {
       [name.trim(), phone?.trim() || null, address?.trim() || null, customerId]
     );
 
+    let activityDetails = `Updated customer profile for ${name.trim()} (ID #${customerId}).`;
+
     if (transaction_id) {
       const validOrderStatuses = [
         "pending",
@@ -159,6 +161,8 @@ router.put("/customers/:id", async (req, res) => {
            WHERE id = ? AND customer_id = ?`,
           [order_status, payment_status, Number(transaction_id), customerId]
         );
+
+        activityDetails = `Updated customer profile for ${name.trim()} (ID #${customerId}) and order ORD-${String(transaction_id).padStart(3, "0")} (${order_status}, ${payment_status}).`;
       }
     }
 
@@ -166,7 +170,7 @@ router.put("/customers/:id", async (req, res) => {
       req.user.username,
       req.user.role,
       "Updated Customer",
-      `Updated customer profile for ${name.trim()} (ID #${customerId}).`
+      activityDetails
     );
 
     res.status(200).json({

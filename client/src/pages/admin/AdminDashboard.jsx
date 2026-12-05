@@ -3,7 +3,6 @@ import { useNavigate } from "react-router-dom";
 import AdminSidebar from "../../components/AdminSidebar";
 import api from "../../services/api";
 
-
 const AdminDashboard = () => {
   const navigate = useNavigate();
 
@@ -88,9 +87,7 @@ const AdminDashboard = () => {
               Dashboard
             </h1>
 
-            <p className="mt-1 text-gray-500">
-              Welcome back, {username}!
-            </p>
+            
           </div>
 
           <div className="text-right">
@@ -111,7 +108,7 @@ const AdminDashboard = () => {
             <select
               value={dateFilter}
               onChange={(e) => setDateFilter(e.target.value)}
-              className="rounded-lg border border-2 bg-[#FFFDF9] px-4 py-2"
+              className="rounded-lg border-2 border-black bg-[#FFFDF9] px-4 py-2"
             >
               <option value="Today">Today</option>
               <option value="This Week">This Week</option>
@@ -193,7 +190,7 @@ const AdminDashboard = () => {
 
               <button
                 onClick={TransactionRecords}
-                className="rounded-lg bg-[#0F766E] border-2 border-black shadow-[2px_2px_0_0_black] px-4 py-2 text-white"
+                className="rounded-lg bg-[#0F766E] border-2 border-black shadow-[2px_2px_0_0_black] px-4 py-2 text-white hover:bg-[#115E59]"
               >
                 View All
               </button>
@@ -290,8 +287,6 @@ const AdminDashboard = () => {
           </div>
 
         </div>
-
-        
 
       </main>
 
